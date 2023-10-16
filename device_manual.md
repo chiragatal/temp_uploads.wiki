@@ -179,7 +179,7 @@ If you are flashing the device firmware yourself from the downloaded zip, refer 
 ### Pre-requisites
 
 Install `esptool`
-* Refer the [installation](https://docs.espressif.com/projects/esptool/en/latest/esp32/installation.html)
+* Refer the <a href="https://docs.espressif.com/projects/esptool/en/latest/esp32/installation.html" target="_blank">installation</a>
 * Open terminal/power_shell
 * Run: `pip install esptool`
 * Connect your device and note down the port
@@ -209,7 +209,7 @@ Your device is now ready. You can go to the [Setup Code](#setup-code) section to
 ### Pre-requisites
 
 Install the `Flash Download Tool`
-* https://www.espressif.com/sites/default/files/tools/flash_download_tool_3.9.5.zip
+* <a href="https://www.espressif.com/sites/default/files/tools/flash_download_tool_3.9.5.zip" target="_blank">Download</a> the tool
 * Extract (unzip) the files and refer the pdf `doc/`
 * Run the `flash_download_tool`
 * Select your chip and proceed
