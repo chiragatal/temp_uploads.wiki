@@ -1,12 +1,12 @@
 # Espressif ZeroCode
 
-If you are flashing the devices yourself from the downloaded zip, refer the [Firmware flashing](#macos) section first.
+If you are flashing the devices yourself from the downloaded zip, refer the [Firmware Flashing](#firmware-flashing) section first.
 
 Your device is now flashed and you are ready to go.
 
 > Note: This firmware has test certificates, which cannot be used for production device. When you place an order, the ZeroCode modules will have the production certificates.
 
-## Setup code
+## Setup Code
 
 Scan the below QR Code from any of the Matter supported phone apps to setup the device. You can also use the manual setup code.
 
@@ -14,7 +14,7 @@ Scan the below QR Code from any of the Matter supported phone apps to setup the 
 
 <img src="qr_code.png" alt="qr_code" width="30%" />
 
-## Device setup
+## Device Setup
 
 Here's how you can get started with using this device with any of your favourite Ecosystems:
 
@@ -166,39 +166,71 @@ Here's how you can get started with using this device with any of your favourite
 * **Socket 2**: All sockets change the level from 0 to 100 and back to 0.
     * ssid: test_socket_2
 
-## Firmware flashing
+<details>
+<summary>Firmware from zip</summary>
 
-If you are flashing the device firmware yourself from the downloaded zip, refer the the appropriate section below for the flashing instructions.
+## Firmware Flashing
+
+If you are flashing the device firmware yourself from the downloaded zip, refer the the appropriate section below for the flashing instructions. You can either use `esptool` in your `terminal/power_shell` or `Flash download tool`.
 
 <details>
-<summary>MacOS/Linux</summary>
-
-### macos
+<summary>Using esptool on command line (MacOS, Linux, Windows)</summary>
 
 ### Pre-requisites
 
 Install `esptool`
-* Open terminal
+* Refer the [installation](https://docs.espressif.com/projects/esptool/en/latest/esp32/installation.html)
+* Open terminal/power_shell
 * Run: `pip install esptool`
+* Connect your device and note down the port
+* You might have to provide the port in the below commands by passing `-p <port>`
 
 ### Flashing
 
-* erase_flash
+Erase the flash first
+* Run: `esptool.py erase_flash`
+
+Flash the firmware
 * 0x0: common_binaries/*_merged.bin
+* Run: `esptool.py write_flash 0x0 common_binaries/*_merged.bin`
+
+Flash other required files
 * 0xD000: devices/\<number\>/esp_secure_cert.bin
 * 0x1F2000: devices/\<number\>/fctry.bin
+* Run: `esptool.py write_flash 0xD000 devices/1/esp_secure_cert.bin 0x1F2000 devices/1/fctry.bin`
+
+Your device is now ready. You can go to the [Setup Code](#setup-code) section to continue setting up your device.
 
 </details>
 
 <details>
-<summary>Windows</summary>
+<summary>Using Flash Download Tool (Windows)</summary>
 
 ### Pre-requisites
 
-* esptool
-* windows flasher tool
+Install the `Flash Download Tool`
+* https://www.espressif.com/sites/default/files/tools/flash_download_tool_3.9.5.zip
+* Extract (unzip) the files and refer the pdf `doc/`
+* Run the `flash_download_tool`
+* Select your chip and proceed
+* Connect your device and select the port in `COM`
 
 ### Flashing
 
+Erase the flash first
+* Click on `erase`
+
+Flash the firmware
+* 0x0: common_binaries/*_merged.bin
+* Browse the file and enter its location and click on `start`
+
+Flash other required files
+* 0xD000: devices/\<number\>/esp_secure_cert.bin
+* 0x1F2000: devices/\<number\>/fctry.bin
+* Browse the files, enter their locations and click on `start`
+
+Your device is now ready. You can go to the [Setup Code](#setup-code) section to continue setting up your device.
+
+</details>
 </details>
 
